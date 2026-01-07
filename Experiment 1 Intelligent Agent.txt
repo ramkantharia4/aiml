@@ -1,0 +1,28 @@
+# Experiment 1: Intelligent Agent (Simple Reflex Agent)
+
+# Function definition
+def intelligent_agent(percept):
+    """
+    This function represents a simple intelligent agent.
+    It takes a percept from the environment and returns an action.
+    """
+    if percept == "dirty":
+        action = "Clean the room"
+    elif percept == "clean":
+        action = "Room is clean, no action needed"
+    else:
+        action = "Invalid percept"
+
+    return action
+
+# Main program
+if __name__ == "__main__":
+    # Taking input from user
+    percept = input("Enter the state of the room (clean/dirty): ").lower()
+
+    # Calling the agent function
+    result = intelligent_agent(percept)
+
+    # Displaying output
+    print("Agent Action:", result)
+ 

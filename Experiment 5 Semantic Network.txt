@@ -1,0 +1,18 @@
+# Experiment 5: Semantic Network
+
+semantic_network = {
+    "Animal": ["can move"],
+    "Bird": ["is an Animal", "has wings", "can fly"],
+    "Penguin": ["is a Bird", "cannot fly"],
+    "Dog": ["is an Animal", "barks"]
+}
+
+def display_semantic_network(network):
+    for concept, relations in network.items():
+        print(concept)
+        for relation in relations:
+            print("  ->", relation)
+
+# Main program
+if __name__ == "__main__":
+    display_semantic_network(semantic_network)

@@ -1,0 +1,25 @@
+# Experiment 2: Depth First Search (DFS)
+
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F'],
+    'D': [],
+    'E': [],
+    'F': []
+}
+
+def dfs(node, visited):
+    """
+    Recursive DFS function
+    """
+    if node not in visited:
+        visited.append(node)
+        for neighbour in graph[node]:
+            dfs(neighbour, visited)
+
+# Main program
+if __name__ == "__main__":
+    visited_nodes = []
+    dfs('A', visited_nodes)
+    print("DFS Traversal:", visited_nodes)

@@ -1,0 +1,31 @@
+# Experiment 4: Forward Chaining
+
+facts = ["rain"]
+rules = {
+    "rain": "wet_ground",
+    "wet_ground": "slippery"
+}
+
+def forward_chaining(facts, rules):
+    inferred_facts = facts.copy()
+
+    for fact in facts:
+        if fact in rules:
+            inferred_facts.append(rules[fact])
+
+    return inferred_facts
+
+# Main program
+if __name__ == "__main__":
+    print("Forward Chaining Result:", forward_chaining(facts, rules))
+# Backward Chaining
+
+def backward_chaining(goal, rules):
+    for cause, effect in rules.items():
+        if effect == goal:
+            return cause
+    return "Goal cannot be inferred"
+
+# Main program
+if __name__ == "__main__":
+    print("Backward Chaining Result:", backward_chaining("slippery", rules))
